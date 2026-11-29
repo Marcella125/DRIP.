@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
-const image = (name) => `/DRIP/${name}`;
+const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+const image = (name) => asset(`DRIP/${name}`);
 
 const drinks = [
   {
@@ -92,8 +93,8 @@ function Hero() {
       </div>
       <div className="hero-visual hero-banner-visual">
         <picture className="hero-banner-picture">
-          <source media="(max-width: 760px)" srcSet="/banner%20mobile.png" />
-          <img className="hero-banner-image" src="/banner.png" alt="A customer receiving coffee from the DRIP street-side café" />
+          <source media="(max-width: 760px)" srcSet={asset('banner mobile.png')} />
+          <img className="hero-banner-image" src={asset('banner.png')} alt="A customer receiving coffee from the DRIP street-side café" />
         </picture>
       </div>
     </section>
@@ -110,17 +111,17 @@ function Story() {
       </div>
       <div className="about-collage">
         <figure className="about-photo about-photo-tall">
-          <img src="/about us 2.png" alt="Coffee and a croissant on a sunlit café table" />
+          <img src={asset('about us 2.png')} alt="Coffee and a croissant on a sunlit café table" />
         </figure>
         <figure className="about-photo about-photo-main">
           <picture>
-            <source media="(max-width: 760px)" srcSet="/about%20us%20mobile.png" />
-            <img src="/about us 1.png" alt="Friends enjoying DRIP coffee outside the café" />
+            <source media="(max-width: 760px)" srcSet={asset('about us mobile.png')} />
+            <img src={asset('about us 1.png')} alt="Friends enjoying DRIP coffee outside the café" />
           </picture>
         </figure>
         <div className="about-photo-stack">
-          <figure className="about-photo"><img src="/about us 3.png" alt="A DRIP barista pouring fresh coffee" /></figure>
-          <figure className="about-photo"><img src="/drip store.png" alt="The DRIP café storefront" /></figure>
+          <figure className="about-photo"><img src={asset('about us 3.png')} alt="A DRIP barista pouring fresh coffee" /></figure>
+          <figure className="about-photo"><img src={asset('drip store.png')} alt="The DRIP café storefront" /></figure>
         </div>
       </div>
     </section>
