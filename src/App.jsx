@@ -37,8 +37,10 @@ const sweets = [
 
 const formatPrice = (price) => `${price.toLocaleString('en-US')} L.L.`;
 
-function ArrowIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
+function ArrowIcon({ diagonal = false }) {
+  return diagonal
+    ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+    : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 }
 
 function Header() {
@@ -88,7 +90,7 @@ function Hero() {
         <h1>Good days<br />start with<br /><em>a DRIP.</em></h1>
         <p className="hero-intro">Bold coffee, made your way.</p>
         <div className="hero-actions">
-          <a className="button hero-cta" href="#menu">Explore the Menu <span aria-hidden="true">↗</span></a>
+          <a className="button hero-cta" href="#menu">Explore the Menu <ArrowIcon diagonal /></a>
         </div>
       </div>
       <div className="hero-visual hero-banner-visual">
@@ -228,7 +230,7 @@ function Menu() {
 
 function Footer() {
   return (
-    <footer className="grand-footer" id="footer">
+    <footer className="grand-footer" id="footer" style={{ '--footer-image': `url("${asset('footer.png')}")` }}>
       <div className="grand-footer-info">
         <div><strong>Explore</strong><a href="#story">About DRIP</a><a href="#menu">Drinks</a><a href="#sweets">Sweets</a></div>
         <div><strong>Stay in touch</strong><a href="mailto:hello@dripcoffee.com">hello@dripcoffee.com</a><span>Mon–Fri, 8am–8pm</span></div>
