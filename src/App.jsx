@@ -5,25 +5,25 @@ const image = (name) => asset(`DRIP/${name}`);
 
 const drinks = [
   {
-    name: 'Iced Coffee', image: 'Iced Latte.png', alt: 'Iced latte', color: 'peach', category: 'coffee', eyebrow: 'Cool & classic',
+    name: 'Iced Coffee', image: 'iced-latte.webp', alt: 'Iced latte', color: 'peach', category: 'coffee', eyebrow: 'Cool & classic',
     options: ['Salted Caramel', 'Vanilla Bean', 'Spanish Latte', 'White Chocolate Mocha', 'Pistachio Cream'],
     price: 450000,
     optionPrices: { 'Salted Caramel': 475000, 'Vanilla Bean': 450000, 'Spanish Latte': 500000, 'White Chocolate Mocha': 525000, 'Pistachio Cream': 550000 },
   },
   {
-    name: 'Hot Coffee', image: 'hot latte.png', alt: 'Hot latte', color: 'mint', category: 'coffee', eyebrow: 'Warm & focused',
+    name: 'Hot Coffee', image: 'hot-latte.webp', alt: 'Hot latte', color: 'mint', category: 'coffee', eyebrow: 'Warm & focused',
     options: ['French Vanilla', 'Caramel', 'Hazelnut', 'Dark Chocolate Mocha', 'Cinnamon Brown Sugar'],
     price: 400000,
     optionPrices: { 'French Vanilla': 425000, Caramel: 425000, Hazelnut: 450000, 'Dark Chocolate Mocha': 500000, 'Cinnamon Brown Sugar': 475000 },
   },
-  { name: 'Mocha', image: 'nocha.png', alt: 'Mocha', color: 'pink', category: 'special', eyebrow: 'Deep & silky', description: 'Deep chocolate meets bold coffee in every sip.', price: 500000 },
-  { name: 'Pumpkin', image: 'pumpkin.png', alt: 'Pumpkin drink', color: 'pink', category: 'special', eyebrow: 'Soft & spiced', description: 'Warm spice, soft sweetness, and full cozy flavor.', price: 525000 },
-  { name: 'Hot Chocolate', image: 'hot chocolate.png', alt: 'Hot chocolate', color: 'peach', category: 'comfort', eyebrow: 'Rich & smooth', description: 'Rich cocoa topped with a cloud of cream.', price: 450000 },
-  { name: 'Sahlab', image: 'sahlab.png', alt: 'Sahlab', color: 'gold', category: 'comfort', eyebrow: 'Creamy & cozy', description: 'A warm, comforting classic with a creamy finish.', price: 425000 },
+  { name: 'Mocha', image: 'mocha.webp', alt: 'Mocha', color: 'pink', category: 'special', eyebrow: 'Deep & silky', description: 'Deep chocolate meets bold coffee in every sip.', price: 500000 },
+  { name: 'Pumpkin', image: 'pumpkin.webp', alt: 'Pumpkin drink', color: 'pink', category: 'special', eyebrow: 'Soft & spiced', description: 'Warm spice, soft sweetness, and full cozy flavor.', price: 525000 },
+  { name: 'Hot Chocolate', image: 'hot-chocolate.webp', alt: 'Hot chocolate', color: 'peach', category: 'comfort', eyebrow: 'Rich & smooth', description: 'Rich cocoa topped with a cloud of cream.', price: 450000 },
+  { name: 'Sahlab', image: 'sahlab.webp', alt: 'Sahlab', color: 'gold', category: 'comfort', eyebrow: 'Creamy & cozy', description: 'A warm, comforting classic with a creamy finish.', price: 425000 },
 ];
 
 const flavorImages = {
-  'Salted Caramel': 'iced salted  caramel.png',
+  'Salted Caramel': 'salted-caramel.webp',
 };
 
 const menuItems = drinks.flatMap((drink) => drink.options
@@ -31,8 +31,8 @@ const menuItems = drinks.flatMap((drink) => drink.options
   : [{ ...drink, id: drink.name, flavor: null, displayName: drink.name }]);
 
 const sweets = [
-  ['Cheese Croissant', 'generated/cheese-croissant.png', 300000], ['Brownie', 'generated/brownie.png', 280000], ['Cookie', 'generated/cookie.png', 250000], ['Éclair', 'generated/eclair.png', 320000],
-  ['Cheesecake', 'generated/cheesecake.png', 400000], ['Chocolate Croissant', 'generated/chocolate-croissant.png', 320000], ['Chocolate Cake', 'generated/chocolate-cake.png', 420000], ['Cinnamon Roll', 'generated/cinnamon-roll.png', 300000],
+  ['Cheese Croissant', 'generated/cheese-croissant.webp', 300000], ['Brownie', 'generated/brownie.webp', 280000], ['Cookie', 'generated/cookie.webp', 250000], ['Éclair', 'generated/eclair.webp', 320000],
+  ['Cheesecake', 'generated/cheesecake.webp', 400000], ['Chocolate Croissant', 'generated/chocolate-croissant.webp', 320000], ['Chocolate Cake', 'generated/chocolate-cake.webp', 420000], ['Cinnamon Roll', 'generated/cinnamon-roll.webp', 300000],
 ];
 
 const formatPrice = (price) => `${price.toLocaleString('en-US')} L.L.`;
@@ -65,7 +65,7 @@ function Header() {
 
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-      <a className="brand" href="#top" aria-label="DRIP home" onClick={close}><img src={image('DRIP LOGO Green.png')} alt="DRIP" /></a>
+      <a className="brand" href="#top" aria-label="DRIP home" onClick={close}><img src={image('logo-green.webp')} alt="DRIP" width="150" height="96" decoding="async" /></a>
       <nav className={open ? 'is-open' : ''} aria-label="Main navigation">
         <a href="#story" onClick={close}>Our story</a>
         <a href="#menu" onClick={close}>Menu</a>
@@ -95,8 +95,8 @@ function Hero() {
       </div>
       <div className="hero-visual hero-banner-visual">
         <picture className="hero-banner-picture">
-          <source media="(max-width: 760px)" srcSet={asset('banner mobile.png')} />
-          <img className="hero-banner-image" src={asset('banner.png')} alt="A customer receiving coffee from the DRIP street-side café" />
+          <source media="(max-width: 760px)" srcSet={asset('banner-mobile.webp')} width="900" height="1438" />
+          <img className="hero-banner-image" src={asset('banner.webp')} alt="A customer receiving coffee from the DRIP street-side café" width="1600" height="666" fetchPriority="high" decoding="async" />
         </picture>
       </div>
     </section>
@@ -113,17 +113,17 @@ function Story() {
       </div>
       <div className="about-collage">
         <figure className="about-photo about-photo-tall">
-          <img src={asset('about us 2.png')} alt="Coffee and a croissant on a sunlit café table" />
+          <img src={asset('about-2.webp')} alt="Coffee and a croissant on a sunlit café table" loading="lazy" decoding="async" />
         </figure>
         <figure className="about-photo about-photo-main">
           <picture>
-            <source media="(max-width: 760px)" srcSet={asset('about us mobile.png')} />
-            <img src={asset('about us 1.png')} alt="Friends enjoying DRIP coffee outside the café" />
+            <source media="(max-width: 760px)" srcSet={asset('about-mobile.webp')} width="800" height="1332" />
+            <img src={asset('about-1.webp')} alt="Friends enjoying DRIP coffee outside the café" width="1200" height="676" loading="lazy" decoding="async" />
           </picture>
         </figure>
         <div className="about-photo-stack">
-          <figure className="about-photo"><img src={asset('about us 3.png')} alt="A DRIP barista pouring fresh coffee" /></figure>
-          <figure className="about-photo"><img src={asset('drip store.png')} alt="The DRIP café storefront" /></figure>
+          <figure className="about-photo"><img src={asset('about-3.webp')} alt="A DRIP barista pouring fresh coffee" loading="lazy" decoding="async" /></figure>
+          <figure className="about-photo"><img src={asset('store.webp')} alt="The DRIP café storefront" loading="lazy" decoding="async" /></figure>
         </div>
       </div>
     </section>
@@ -133,7 +133,7 @@ function Story() {
 function DrinkCard({ drink, index }) {
   return (
     <article className={`drink-card ${drink.category}`} style={{ '--card-index': index }}>
-      <div className={`drink-image ${drink.color}`}><span className="drink-number">0{index + 1}</span><span className="drink-eyebrow">{drink.eyebrow}</span><img src={image(drink.image)} alt={drink.alt} /></div>
+      <div className={`drink-image ${drink.color}`}><span className="drink-number">0{index + 1}</span><span className="drink-eyebrow">{drink.eyebrow}</span><img src={image(drink.image)} alt={drink.alt} loading="lazy" decoding="async" /></div>
       <div className="card-copy"><h3>{drink.name}</h3>{drink.options ? <ul className="card-options">{drink.options.map((option) => <li key={option}>{option}</li>)}</ul> : <p>{drink.description}</p>}</div>
     </article>
   );
@@ -172,7 +172,7 @@ function Menu() {
           <div className={`menu-hero-drink ${selected.color}`} key={selected.id}>
             <span className="menu-sun" aria-hidden="true" />
             <span className="menu-ghost-word" aria-hidden="true">DRIP</span>
-            <img src={image(selected.image)} alt={selected.alt} />
+            <img src={image(selected.image)} alt={selected.alt} loading="lazy" decoding="async" />
           </div>
 
           <div className="menu-picker" id="drink-options">
@@ -191,7 +191,7 @@ function Menu() {
                       aria-expanded={drink.options ? expanded : undefined}
                       onClick={() => drink.options ? setExpandedDrink(expanded ? null : drink.name) : setSelectedId(drink.name)}
                     >
-                      <img src={image(drink.image)} alt="" />
+                      <img src={image(drink.image)} alt="" loading="lazy" decoding="async" />
                       <strong>{drink.name}</strong>
                       <span className="menu-row-meta">
                         <small>{formatPrice(drink.price)}</small>
@@ -221,7 +221,7 @@ function Menu() {
           <div className="section-subtitle">Fresh treats made to pair with your favorite DRIP.</div>
         </div>
         <div className="sweets-gallery">
-          {sweets.map(([name, file, price]) => <article className="sweets-gallery-card" key={name}><div><img src={image(file)} alt={name} /></div><div className="sweet-card-copy"><h4>{name}</h4><p>{formatPrice(price)}</p></div></article>)}
+          {sweets.map(([name, file, price]) => <article className="sweets-gallery-card" key={name}><div><img src={image(file)} alt={name} loading="lazy" decoding="async" /></div><div className="sweet-card-copy"><h4>{name}</h4><p>{formatPrice(price)}</p></div></article>)}
         </div>
       </section>
     </>
@@ -230,7 +230,7 @@ function Menu() {
 
 function Footer() {
   return (
-    <footer className="grand-footer" id="footer" style={{ '--footer-image': `url("${asset('footer.png')}")` }}>
+    <footer className="grand-footer" id="footer" style={{ '--footer-image': `url("${asset('footer.webp')}")` }}>
       <div className="grand-footer-info">
         <div><strong>Explore</strong><a href="#story">About DRIP</a><a href="#menu">Drinks</a><a href="#sweets">Sweets</a></div>
         <div><strong>Stay in touch</strong><a href="mailto:hello@dripcoffee.com">hello@dripcoffee.com</a><span>Mon–Fri, 8am–8pm</span></div>

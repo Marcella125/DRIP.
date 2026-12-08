@@ -51,8 +51,20 @@ img { display: block; max-width: 100%; }
   top: 0;
   z-index: 20;
 }
-.brand { width: 92px; height: 36px; overflow: hidden; display: flex; align-items: center; }
-.brand img { width: 92px; transform: scale(1.1); }
+.brand {
+  align-items: center;
+  display: flex;
+  height: 36px;
+  overflow: hidden;
+  width: 92px;
+}
+.brand img {
+  flex: 0 0 auto;
+  height: auto;
+  transform: scale(1.305);
+  transform-origin: center;
+  width: 92px;
+}
 nav { display: flex; gap: clamp(22px, 4vw, 56px); }
 nav a, .nav-cta { font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-decoration: none; text-transform: uppercase; }
 nav a { position: relative; }

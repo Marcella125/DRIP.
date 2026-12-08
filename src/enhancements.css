@@ -54,7 +54,7 @@ button { font: inherit; }
 
 .hero-visual { background: linear-gradient(145deg, #0b7055, #079d76); transition: background .65s ease; }
 .hero-banner-visual { background: var(--deep); inset: 0; position: absolute; }
-.hero-banner-picture { inset: 0; position: absolute; }
+.hero-banner-picture { display: block; height: 100%; inset: 0; position: absolute; width: 100%; }
 .hero-banner-image { height: 100%; inset: 0; object-fit: cover; object-position: center; position: absolute; width: 100%; }
 .hero-banner-visual::after { background: linear-gradient(90deg, rgba(3,37,29,.18), transparent 28%, transparent 82%, rgba(3,37,29,.06)); height: 100%; z-index: 1; }
 .hero-caramel .hero-visual { background: linear-gradient(145deg, #10765b, #04a078); }
@@ -128,7 +128,7 @@ button { font: inherit; }
 .about-heading > div span::after { background: #c8ed24; bottom: -8px; content: ''; height: 5px; left: 0; position: absolute; width: 100%; }
 .about-collage { display: grid; flex: 1 1 auto; gap: 8px; grid-template-columns: .74fr 1.58fr .8fr; min-height: 0; }
 .about-photo { margin: 0; min-height: 0; overflow: hidden; }
-.about-photo picture { display: block; height: 100%; }
+.about-photo picture { display: block; height: 100%; width: 100%; }
 .about-photo img { height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.8,.2,1); width: 100%; }
 .about-photo:hover img { transform: scale(1.035); }
 .about-photo-tall { align-self: end; height: 84%; }
