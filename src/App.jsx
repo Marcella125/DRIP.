@@ -230,15 +230,35 @@ function Menu() {
 
 function Footer() {
   return (
-    <footer className="grand-footer" id="footer" style={{ '--footer-image': `url("${asset('footer.webp')}")` }}>
-      <div className="grand-footer-info">
-        <div><strong>Explore</strong><a href="#story">About DRIP</a><a href="#menu">Drinks</a><a href="#sweets">Sweets</a></div>
-        <div><strong>Stay in touch</strong><a href="mailto:hello@dripcoffee.com">hello@dripcoffee.com</a><span>Mon–Fri, 8am–8pm</span></div>
-        <div><strong>Find us</strong><span>Your everyday coffee stop</span><a href="#top">Back to top ↑</a></div>
-        <small>© 2026 DRIP Coffee. Pour good into every day.</small>
+    <footer className="site-footer" id="footer">
+      <div className="footer-main">
+        <div className="footer-brand-block">
+          <a className="footer-brand" href="#top" aria-label="DRIP home">
+            <img src={image('logo-green.webp')} alt="DRIP" width="1000" height="642" loading="lazy" decoding="async" />
+          </a>
+          <p>Bold coffee, made your way.<br />Pour good into every day.</p>
+        </div>
+        <div className="footer-column">
+          <strong>Explore</strong>
+          <a href="#story">About DRIP</a>
+          <a href="#menu">Drinks</a>
+          <a href="#sweets">Sweets</a>
+        </div>
+        <div className="footer-column">
+          <strong>Contact</strong>
+          <a href="mailto:hello@dripcoffee.com">hello@dripcoffee.com</a>
+          <span>Mon–Fri, 8am–8pm</span>
+        </div>
+        <div className="footer-column">
+          <strong>Find us</strong>
+          <span>Your everyday coffee stop</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
       </div>
-
-      <div className="grand-footer-stage" aria-hidden="true" />
+      <div className="footer-bottom">
+        <small>© 2026 DRIP Coffee.</small>
+        <small>Made for your moment.</small>
+      </div>
     </footer>
   );
 }

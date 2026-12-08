@@ -1,4 +1,5 @@
 :root {
+  --font-family: 'Montserrat Variable', Montserrat, Arial, sans-serif;
   --ink: #092f25;
   --deep: #03251d;
   --green: #006b4f;
@@ -31,11 +32,13 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-family);
   font-size: 16px;
   line-height: 1.5;
   overflow-x: hidden;
 }
+body *, body *::before, body *::after { font-family: var(--font-family) !important; }
+h1, h2, h3, h4 { font-weight: 800; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 
@@ -61,7 +64,7 @@ img { display: block; max-width: 100%; }
 .brand img {
   flex: 0 0 auto;
   height: auto;
-  transform: scale(1.305);
+  transform: scale(1.2);
   transform-origin: center;
   width: 92px;
 }
@@ -402,7 +405,7 @@ footer { background: var(--deep); color: white; overflow: hidden; }
   .site-header { grid-template-columns: 1fr auto; min-height: 68px; padding: 8px 16px; }
   .site-header nav { display: none; }
   .brand { height: 32px; width: 80px; }
-  .brand img { width: 80px; }
+  .brand img { transform: scale(1.305); width: 80px; }
   .nav-cta { font-size: .6rem; letter-spacing: .07em; padding: 9px 12px; }
   .hero { height: auto; min-height: auto; }
   .hero-copy { padding: 62px 20px 52px; }
