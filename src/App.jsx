@@ -146,8 +146,6 @@ function Menu() {
   const filtered = useMemo(() => filter === 'all' ? drinks : drinks.filter((drink) => drink.category === filter), [filter]);
   const filters = [['all', 'All pours'], ['coffee', 'Coffee'], ['special', 'Seasonal'], ['comfort', 'Comfort']];
   const selected = menuItems.find((item) => item.id === selectedId) ?? filtered[0];
-  const featuredFlavor = selected.flavor ?? selected.name;
-
   const changeFilter = (id) => {
     setFilter(id);
     const next = id === 'all' ? menuItems.find((item) => item.id === 'Iced Coffee-Salted Caramel') : menuItems.find((item) => item.category === id);
@@ -163,16 +161,6 @@ function Menu() {
             <p className="section-kicker section-kicker-light">02 — The drink list</p>
             <h2 className="section-title section-title-light">Pick your<br />perfect<br /><em>pour.</em></h2>
             <p className="section-subtitle section-subtitle-light">A DRIP for every mood, made your way.</p>
-            <div className="selected-drink-copy" key={selected.id}>
-              <strong>{featuredFlavor}</strong>
-              <span>{selected.name}</span>
-            </div>
-          </div>
-
-          <div className={`menu-hero-drink ${selected.color}`} key={selected.id}>
-            <span className="menu-sun" aria-hidden="true" />
-            <span className="menu-ghost-word" aria-hidden="true">DRIP</span>
-            <img src={image(selected.image)} alt={selected.alt} loading="lazy" decoding="async" />
           </div>
 
           <div className="menu-picker" id="drink-options">
@@ -268,6 +256,9 @@ function ClosingInvite() {
     <section className="closing-invite">
       <p>04 — Make time for yourself</p>
       <h2>Come in.<br />Take a breath.</h2>
+      <div className="closing-drippy" aria-hidden="true">
+        <img src={asset('drippy-scroll.webp')} alt="" loading="lazy" decoding="async" />
+      </div>
     </section>
   );
 }
